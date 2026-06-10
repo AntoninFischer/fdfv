@@ -1,0 +1,50 @@
+{% extends 'filmy/base.html' %}
+{% block content %}
+
+<div style="max-width: 800px; margin: 0 auto;">
+
+    <!-- Hlavní info -->
+    <div style="background: #1a1a1a; border-radius: 12px; padding: 40px; margin-bottom: 30px; border: 1px solid #2a2a2a;">
+        <h1 style="font-size: 36px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px;">{{ film.nazev }}</h1>
+        
+        <div style="display: flex; gap: 20px; margin-bottom: 25px;">
+            <span style="color: #aaa; font-size: 14px;">{{ film.rok_vydani }}</span>
+            <span style="color: #aaa; font-size: 14px;">{{ film.zanr }}</span>
+            <span style="color: #aaa; font-size: 14px;">{{ film.delka_min }} min</span>
+        </div>
+
+        <p style="color: #ccc; line-height: 1.8; font-size: 15px;">{{ film.popis }}</p>
+    </div>
+
+    <!-- Hodnocení -->
+    <div style="background: #1a1a1a; border-radius: 12px; padding: 40px; border: 1px solid #2a2a2a;">
+        <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 25px; color: #e50914; letter-spacing: 1px; text-transform: uppercase;">Hodnocení</h2>
+
+        {% for h in hodnoceni %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #2a2a2a;">
+            <span style="color: #aaa; font-size: 14px;">{{ h.uzivatel.username }}</span>
+            <span style="background: #e50914; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;">{{ h.hodnota }}/10</span>
+        </div>
+        {% empty %}
+        <p style="color: #555; font-style: italic;">Zatím žádné hodnocení.</p>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+        <div style="margin-top: 30px;">
+            <h3 style="font-size: 16px; color: #aaa; margin-bottom: 15px;">Přidat hodnocení</h3>
+            <form method="post" style="display: flex; gap: 12px; align-items: center;">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" style="padding: 10px 24px; background: #e50914; color: #fff; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; white-space: nowrap;">Uložit</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="/" style="color: #aaa; font-size: 14px; text-decoration: none;">← Zpět na seznam</a>
+    </div>
+
+</div>
+
+{% endblock %}

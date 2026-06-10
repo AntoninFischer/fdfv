@@ -1,0 +1,22 @@
+{% extends 'filmy/base.html' %}
+{% block content %}
+
+<h1 style="font-size: 26px; font-weight: 700; margin-bottom: 28px;">Seznam filmů</h1>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px;">
+    {% for film in filmy %}
+    <a href="/film/{{ film.pk }}/" style="text-decoration: none; color: inherit;">
+        <div style="background: #181818; border-radius: 10px; padding: 22px; border: 1px solid #242424; transition: border-color 0.2s, transform 0.2s;"
+             onmouseover="this.style.borderColor='#e50914'; this.style.transform='translateY(-3px)'"
+             onmouseout="this.style.borderColor='#242424'; this.style.transform='translateY(0)'">
+            <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px; line-height: 1.4;">{{ film.nazev }}</div>
+            <div style="color: #e50914; font-size: 13px; margin-bottom: 6px;">{{ film.rok_vydani }}</div>
+            <div style="color: #bac153; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">{{ film.zanr }}</div>
+        </div>
+    </a>
+    {% empty %}
+    <p style="color: #555;">Žádné filmy v databázi.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

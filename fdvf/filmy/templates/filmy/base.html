@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Filmová databáze</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0e0e0e; color: #f0f0f0; }
+
+        nav {
+            background: #141414;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #222;
+        }
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e50914;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .nav-links a {
+            color: #bbb;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #fff; }
+        .nav-links .btn-red {
+            background: #e50914;
+            color: #fff !important;
+            font-weight: 600;
+        }
+        .nav-links .btn-red:hover { background: #c0070f; }
+        .nav-user { color: #666; font-size: 14px; }
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 30px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-logo">🎬 Fischerova databáze všech filmů  -  FDVF</a>
+        <div class="nav-links">
+            <a href="/">Filmy</a>
+            {% if user.is_authenticated %}
+                <span class="nav-user">{{ user.username }}</span>
+                <a href="/odhlaseni/">Odhlásit</a>
+            {% else %}
+                <a href="/prihlaseni/" class="btn-red">Přihlásit</a>
+                <a href="/registrace/">Registrovat</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
